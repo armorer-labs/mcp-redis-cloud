@@ -94,6 +94,31 @@ To run the MCP server with Claude Desktop, follow these steps:
    }
    ```
 
+   Optional local guardrail with [Armorer Guard](https://github.com/ArmorerLabs/Armorer-Guard):
+
+   ```json
+   {
+     "mcpServers": {
+       "mcp-redis-cloud": {
+         "command": "armorer-guard",
+         "args": [
+           "mcp-proxy",
+           "--",
+           "node",
+           "--experimental-fetch",
+           "<absolute_path_to_project_root>/dist/index.js"
+         ],
+         "env": {
+           "API_KEY": "<redis_cloud_api_key>",
+           "SECRET_KEY": "<redis_cloud_api_secret_key>"
+         }
+       }
+     }
+   }
+   ```
+
+   This wraps the same Redis Cloud MCP server with a local proxy that inspects tool-call arguments for prompt injection, credential leakage, exfiltration risk, and dangerous actions before forwarding safe calls.
+
 3. Close Claude Desktop and restart it. The server should now be available in the MCP Servers section.
 
 ### Cursor IDE
